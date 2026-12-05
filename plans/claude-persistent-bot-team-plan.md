@@ -1,8 +1,8 @@
 # Build This in Claude: One Bot Per Project, Each With Its Own Memory
-## A plan for Lauren Tan's persistent bot team — Chief of Staff, routines, connectors, and bots that launch cloud agents for you
+## A plan for a persistent bot team — Chief of Staff, routines, connectors, and bots that launch cloud agents for you
 
 **Source decoded from your Reel (Nov 18, 2026)**
-Second Lauren Tan video — a Q&A, different from the talk in the first Reel you sent today. Poster: "Machine Learning & AI" (Nov 12, 2026).
+Second video — a Q&A, different from the talk in the first Reel you sent today. Poster: "Machine Learning & AI" (Nov 12, 2026).
 
 Her line that sums up this one:
 
@@ -23,8 +23,8 @@ This plan builds *that* system in Claude. It is the companion to the plan from t
 | Question in the Q&A | Her answer, in plain words |
 |---|---|
 | **When is one persistent bot enough, and when does a coordinator + specialist team win — especially on memory and ownership?** | A bot is mainly a way to *organise your thoughts*. You can get very far with one bot. But once you have different projects, codebases, and task types, you naturally split into specialist bots. All her bots share one computer (own screens, same machine), but **each bot has its own memory and its own chat transcript** — and that specialised memory is exactly why the split helps. It's not proven that a team "outperforms" one bot; it's that a team is easier to think with. If you want one front door, add a **Chief of Staff** bot on top that routes to the specialists. |
-| **How does Grok Bot fit a developer workflow? Isn't the Cursor Agents window better?** | She still uses Cursor for big engineering projects — its UI is better for tracking lots of subagents. Grok Bot cards get hard to track when you spawn many cloud agents. She uses Grok Bot as the **Outer Loop**: its strength is *connections* — email, calendar, Slack, X, even a credit card. She sets up **routines**: e.g. a bot watches a Slack channel for feedback, and each signal kicks off her Inner Loop — cloud agents running her PStack skills in "potato mode" to research/fix. If she wants depth, she opens that cloud agent's session inside Cursor. Over time, you open the IDE less. |
-| **Can you switch models inside the bot?** | No — Grok Bot is Grok. When she needs a different model (e.g. heavy reasoning, or a manager bot), the bot **spawns a cloud agent on that model** instead. The bot stays the organiser; model choice happens at the agent it launches. |
+| **How does the bot platform fit a developer workflow? Isn't the Cursor Agents window better?** | She still uses Cursor for big engineering projects — its UI is better for tracking lots of subagents. The platform's agent cards get hard to track when you spawn many cloud agents. She uses the bot platform as the **Outer Loop**: its strength is *connections* — email, calendar, Slack, X, even a credit card. She sets up **routines**: e.g. a bot watches a Slack channel for feedback, and each signal kicks off her Inner Loop — cloud agents running her PStack skills in "potato mode" to research/fix. If she wants depth, she opens that cloud agent's session inside Cursor. Over time, you open the IDE less. |
+| **Can you switch models inside the bot?** | No — the bot is fixed to its own model. When she needs a different model (e.g. heavy reasoning, or a manager bot), the bot **spawns a cloud agent on that model** instead. The bot stays the organiser; model choice happens at the agent it launches. |
 | **PStack for everything, or only big things?** | Depends on the task (her answer is cut off in this clip) — consistent with her first talk: heavy skills for heavy work, light touch for small tasks. |
 
 **Three ideas to steal, in order of importance:**
@@ -51,9 +51,9 @@ This plan builds *that* system in Claude. It is the companion to the plan from t
 
 ## 3. The Claude mapping
 
-Claude has no "Grok Bot" product — you assemble the same thing from four Claude parts. That is actually an advantage: model choice, memory, and permissions are yours, not the platform's.
+Claude has no equivalent bot-platform product — you assemble the same thing from four Claude parts. That is actually an advantage: model choice, memory, and permissions are yours, not the platform's.
 
-| Lauren / Grok Bot | Claude build | Notes |
+| Source system | Claude build | Notes |
 |---|---|---|
 | Persistent bot per project | **One Claude Agent SDK app per bot** (TypeScript `@anthropic-ai/claude-agent-sdk` / Python `claude-agent-sdk`), each with its own system prompt, its own session store, its own workspace folder | A bot = a folder + a config + a memory store + a set of routines. Not a chat window you keep open. |
 | All bots share one computer | **One always-on host** — a small VM, a home server, or a Mac/PC that stays on. All bots run there as separate processes/containers | Same as hers: shared machine, shared tools, isolated memory and transcripts. |
@@ -190,7 +190,7 @@ That's 30 agents, a full review queue by 07:30, and zero irreversible actions ta
 
 ## 9. The review queue — fixing the problem she admitted
 
-She said Grok Bot's spawned-agent cards get hard to track at volume. Don't repeat that in Claude. Your launcher writes every spawned agent into **one queue** (a simple Postgres/SQLite table + a status page, or even a Linear/GitHub project board at first):
+She said the platform's spawned-agent cards get hard to track at volume. Don't repeat that in Claude. Your launcher writes every spawned agent into **one queue** (a simple Postgres/SQLite table + a status page, or even a Linear/GitHub project board at first):
 
 `task · bot (owner) · project · source signal · state (queued/running/verifying/done/failed/needs-you) · cost · evidence link · PR/brief link`
 
@@ -304,4 +304,4 @@ approvals: { send_email: human, post_slack_external: human, pay: virtual-card-ca
 With those, I can scaffold the actual `bot-company/` folder: the Chief of Staff bot (prompt, memory, morning-brief routine), the `bot.yaml` template, and the launcher skeleton — your Phase 0–1, ready to run.
 
 ---
-*Plan prepared Nov 18, 2026. Source: Lauren Tan Q&A via the Facebook Reel you shared (read in full — transcript and caption, in Vietnamese; key quotes translated above). Companion to the Nov 18 plan from her first talk (`claude-agent-orchestrator-plan.md`). Claude-side mapping uses the Claude Agent SDK (TypeScript/Python) with per-bot sessions and MCP connectors, Claude Routines/scheduled tasks for time-based triggers, and Slack Events API for channel watching — checked against current Claude sources in the companion plan.*
+*Plan prepared Nov 18, 2026. Source: a Q&A via the Facebook Reel you shared (read in full — transcript and caption, in Vietnamese; key quotes translated above). Companion to the Nov 18 plan from the first talk (`claude-agent-orchestrator-plan.md`). Claude-side mapping uses the Claude Agent SDK (TypeScript/Python) with per-bot sessions and MCP connectors, Claude Routines/scheduled tasks for time-based triggers, and Slack Events API for channel watching — checked against current Claude sources in the companion plan.*

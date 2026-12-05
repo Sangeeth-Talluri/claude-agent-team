@@ -1,14 +1,14 @@
 # Build the Same Agent System in Claude
-## A plan to implement Lauren Tan's agent + orchestrator — in Claude Code and the Claude Agent SDK
+## A plan to implement the agent + orchestrator system — in Claude Code and the Claude Agent SDK
 
 **Source decoded from your Reel (Nov 18, 2026)**
-Lauren Tan — engineer on Grok Bot at SpaceXAI, previously Cursor, Meta, Netflix, React Compiler core team. In one month she merged ~2,000–2,500 production pull requests with AI agents.
+The talk walks through a production agent system at an AI lab. In one month its operator merged ~2,000–2,500 production pull requests with AI agents.
 
 Her point was *not* "spawn more agents." It was:
 
 > "Don't increase the number of agents until you can trust them. Running 100 agents is easy. Making 100 agents not create 100 piles of errors for humans to clean up is hard."
 
-This plan rebuilds her exact system, piece by piece, using Claude's native tools — no Grok Bot, no Cursor Cloud Agents, no custom agent framework to invent from scratch.
+This plan rebuilds that system, piece by piece, using Claude's native tools — no third-party bot platform, no Cursor Cloud Agents, no custom agent framework to invent from scratch.
 
 ---
 
@@ -23,7 +23,7 @@ This plan rebuilds her exact system, piece by piece, using Claude's native tools
 | 5 | **Dune — agent-friendly framework** | A locked-down codebase where the easy path *is* the right path, and bad patterns are categorically impossible. Strict boundaries (e.g. main-process code can never be imported into the renderer). Even comments were banned — agents were using comments to justify workarounds, then copying them everywhere. |
 | 6 | **Codebase as memory** | Agents copy patterns they see. Good patterns spread. So do workarounds — "like a virus." Therefore: delete tech debt, keep one paved path, and appoint a **gardener** whose job is killing new anti-patterns early. |
 | 7 | **Static analysis as hard gates** | Lint rules, compiler diagnostics, CI. Every time you correct an agent, the fix is not a note — it becomes a lint rule, a type, or an architecture change so the mistake cannot recur. |
-| 8 | **Inner Loop / Outer Loop** | **Inner Loop:** agents write code, test, fix, open PRs. **Outer Loop:** Grok Bot + connectors (Slack, Linear, email, X, bug reports) find and organise the work. |
+| 8 | **Inner Loop / Outer Loop** | **Inner Loop:** agents write code, test, fix, open PRs. **Outer Loop:** the bot platform + connectors (Slack, Linear, email, X, bug reports) find and organise the work. |
 | 9 | **Chief of Staff agents** | 10+ orchestrator agents on top, continuously triaging incoming signals, classifying problems, and assigning tasks to the coding agents below. |
 | 10 | **Routines / automations** | Subscriptions to Slack threads, Sentry alerts, etc., that automatically kick off a cloud agent to reproduce a bug and open a PR. |
 
@@ -39,10 +39,10 @@ This plan rebuilds her exact system, piece by piece, using Claude's native tools
 
 This is the core of the plan. Every piece she built has a direct Claude equivalent.
 
-| Lauren / Grok Bot / Cursor | Claude equivalent | Notes |
+| Source system / Cursor | Claude equivalent | Notes |
 |---|---|---|
 | Coding agents (Inner Loop) | **Claude Code subagents** in `.claude/agents/*.md` for interactive work; **Claude Agent SDK `query()` workers** for headless/automated work | Each worker gets its own context window, its own tools, its own worktree. Only its final result returns to the orchestrator. |
-| Grok Bot (Outer Loop) | **A small orchestrator service you own**, built on the Claude Agent SDK (TypeScript: `@anthropic-ai/claude-agent-sdk`, Python: `claude-agent-sdk`) | This is the piece you build. It is not a Claude Code chat session — it is a program that calls the SDK. |
+| Bot platform (Outer Loop) | **A small orchestrator service you own**, built on the Claude Agent SDK (TypeScript: `@anthropic-ai/claude-agent-sdk`, Python: `claude-agent-sdk`) | This is the piece you build. It is not a Claude Code chat session — it is a program that calls the SDK. |
 | Chief of Staff agents (10+) | **Triage subagents** in the orchestrator — small/fast model class, structured output only | They never write code. They classify, de-duplicate, prioritise, enrich, and enqueue. |
 | Connectors (Slack, Linear, email, X, Sentry) | **MCP servers** in `.mcp.json` — Slack, Linear, GitHub, Sentry, Datadog, Gmail MCP servers | MCP is Claude's standard connector protocol. Same servers work in Claude Code and in the Agent SDK. |
 | Skills (ControlGlass, PStack) | **Claude Skills** — `.claude/skills/<name>/SKILL.md` + scripts/CLI in the same folder | Identical concept, identical folder pattern. A skill's CLI must be deterministic — agents must not re-write the script every session. |
@@ -53,7 +53,7 @@ This is the core of the plan. Every piece she built has a direct Claude equivale
 | Agent Teams (parallel peers) | **Claude Code Agent Teams** (experimental, shared task list, peer messaging) — optional, later | Useful for parallel review/debate. Costs roughly 7× a normal session. Do not start here. |
 | Dune framework | **Your "Paved Path Kit"** (§6) — strict types, architecture-boundary lint, scaffolding CLI | You do not need a new framework. You need conventions + enforcement for *your* stack. |
 
-**Rule of thumb from Claude practice, and it matches Lauren exactly:**
+**Rule of thumb from Claude practice, and it matches the source system exactly:**
 Knowledge → `CLAUDE.md` / skills. Enforcement → hooks / lint / CI. Isolation → subagents. Outside systems → MCP.
 
 ---
@@ -159,7 +159,7 @@ your-repo/
 
 Build this *before* you build the orchestrator. It is the whole game.
 
-**Web / Electron / React track (Lauren's case):**
+**Web / Electron / React track (the source system's case):**
 - CLI wraps Playwright + Chrome DevTools Protocol.
 - Commands: `verify run <route>`, `verify trace <route>` (perf trace + hotspots), `verify heap`, `verify screenshot <state>`, `verify a11y`.
 - Output is always a folder: `evidence/<task-id>/` with `report.json`, screenshots, trace file, console errors, and a one-line verdict per check.
@@ -210,7 +210,7 @@ Pick the enforcement that fits your stack; the principle is identical:
 | Reviewer | Flagship | Diff + evidence bundle only | No | Approve / request changes with numbered findings |
 | Gardener | Mid | Read, search, lint tooling | Cleanup PRs only | Anti-pattern report + proposed rules |
 
-Start with **one of each**. Lauren's "10+ Chief of Staff" is a *scaled* state, not a starting state.
+Start with **one of each**. The talk's "10+ Chief of Staff" is a *scaled* state, not a starting state.
 
 ---
 
@@ -232,7 +232,7 @@ Start with **one of each**. Lauren's "10+ Chief of Staff" is a *scaled* state, n
 ### Phase 2 — Verification skill + Feature Map (Weeks 1–2)
 - Build `verify` CLI (5 commands max to start) + `SKILL.md` that teaches interpretation.
 - Generate Feature Map v1, hand-curate the top 20 features/services.
-- Test the pair the Lauren way: feed the agent a vague bug ("checkout feels slow" + a screenshot). It must locate the feature from the map, reproduce it with the CLI, and return evidence — unprompted.
+- Test the pair the way the talk prescribes: feed the agent a vague bug ("checkout feels slow" + a screenshot). It must locate the feature from the map, reproduce it with the CLI, and return evidence — unprompted.
 - **Exit gate:** agent self-verifies 5/5 sample tasks with evidence a human accepts without re-running anything.
 
 ### Phase 3 — Engineer skills / your PStack (Week 2)
@@ -247,7 +247,7 @@ Start with **one of each**. Lauren's "10+ Chief of Staff" is a *scaled* state, n
 - **Exit gate:** 10 consecutive agent PRs, ≥70% merged with no substantive human rewrite.
 
 ### Phase 5 — Outer Loop v1: one intake only (Week 4)
-- Pick **one** source: GitHub Issues (simplest) or Slack (closest to Lauren). Not both.
+- Pick **one** source: GitHub Issues (simplest) or Slack (closest to the source setup). Not both.
 - Build the orchestrator skeleton on the Agent SDK: webhook → triage agent (JSON) → Postgres task queue → run-task (Phase 4 runner, headless) → draft PR → post the PR + evidence summary back to the source thread.
 - Add policy.ts on day one: max 3 concurrent tasks, per-task cost/turn caps, risk gate (auth/payments/migrations/infra = human must approve *before* a worker starts), global kill switch.
 - Use Claude Routines / GitHub Actions for scheduled jobs (nightly triage sweep, weekly Feature Map refresh) instead of building your own scheduler.
@@ -265,7 +265,7 @@ Start with **one of each**. Lauren's "10+ Chief of Staff" is a *scaled* state, n
 - Turn on the Gardener weekly routine.
 - Raise concurrency only when the trust metrics in §9 stay green for 2 straight weeks.
 - Optional: experiment with Agent Teams for parallel review of large PRs.
-- **Exit gate:** you are reviewing outcomes and rules, not diffs line-by-line — the Michelin-kitchen shift Lauren describes.
+- **Exit gate:** you are reviewing outcomes and rules, not diffs line-by-line — the Michelin-kitchen shift the talk describes.
 
 **Solo fast track (if this is a personal project, not a team):** Phases 0–4 only, skip the service — Claude Code + subagents + Routines *is* your orchestrator. Add Phase 5 only when you feel the pain of manually feeding it tasks. That is a working system in ~7 focused days.
 
@@ -356,4 +356,4 @@ for await (const msg of query({
 With those three answers I can scaffold the actual control plane for that repo: `CLAUDE.md`, the six agent files, the verify skill skeleton, the hooks, and the correction log — ready for your first supervised task.
 
 ---
-*Plan prepared Nov 18, 2026. Source: Lauren Tan talk via the Facebook Reel you shared (decoded and read in full, including the transcript and caption). Claude-side facts checked Nov 18, 2026 against current Claude Code / Agent SDK sources: Agent SDK in TypeScript and Python with isolated subagents and MCP support; Claude Code skills in `.claude/skills/`, subagents in `.claude/agents/`, hooks in `.claude/settings.json`; cloud scheduled tasks (formerly Routines) and the Claude Code GitHub Action for headless runs; Agent Teams experimental.*
+*Plan prepared Nov 18, 2026. Source: a talk via the Facebook Reel you shared (decoded and read in full, including the transcript and caption). Claude-side facts checked Nov 18, 2026 against current Claude Code / Agent SDK sources: Agent SDK in TypeScript and Python with isolated subagents and MCP support; Claude Code skills in `.claude/skills/`, subagents in `.claude/agents/`, hooks in `.claude/settings.json`; cloud scheduled tasks (formerly Routines) and the Claude Code GitHub Action for headless runs; Agent Teams experimental.*

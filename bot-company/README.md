@@ -1,7 +1,7 @@
 # Bot Company — your persistent Claude bot team
 
 Built from the plan: `~/workspace/claude-orchestrator-plan/claude-persistent-bot-team-plan.md`
-(Lauren Tan's system, rebuilt in Claude: one bot per project, each with its own memory,
+(The persistent-bot-team system, rebuilt in Claude: one bot per project, each with its own memory,
 a Chief of Staff front door, routines that start work before you do.)
 
 ## The team (3 starter bots)

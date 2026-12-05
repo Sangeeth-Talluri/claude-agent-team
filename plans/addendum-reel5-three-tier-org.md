@@ -5,7 +5,7 @@
 
 ## First, the honest finding
 
-This is **substantially the same 60-minute Lauren Tan tutorial** as the previous Reel
+This is **substantially the same 60-minute tutorial** as the previous Reel
 (Plan 3). The transcript is 49,625 characters and matches that talk throughout —
 the trust curve, ControlGlass, the Feature Map, PStack, skill evals, and the same
 ending (PMs and designers shipping code under Dune's strict rules). It is a repost
@@ -48,12 +48,12 @@ measures cost per landed, unreverted PR.
 
 ## Provenance note
 - The three-tier numbers (1 / 3 / 40+) come from the **poster's caption**, not from
-  Lauren's spoken transcript in this video — the words "project manager" and the
+  the spoken transcript in this video — the words "project manager" and the
   number 40 do not appear in what she says here. Plan 3's team description
   (Chief of Staff + a PM agent + 20+ workers) came from the previous poster's
   caption of the same talk. Treat both as "roughly: one manager layer, a small
   PM layer, dozens of workers" — the exact counts are caption-level claims.
-- The "fix bugs while I sleep" line **is** in her spoken words in this edit.
+- The "fix bugs while I sleep" line **is** in the speaker's spoken words in this edit.
 
 *Addendum prepared Nov 18, 2026. No changes made to Plans 1–3 or to the
 bot-company scaffold — the three-tier shape is a growth path for the scaffold,

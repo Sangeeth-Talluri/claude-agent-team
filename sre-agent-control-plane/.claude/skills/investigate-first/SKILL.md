@@ -4,7 +4,7 @@ description: Use before diagnosing any bug, alert, or performance problem. Stops
 ---
 # Investigate First — the anti-hallucination skill
 
-Built from Lauren Tan's most common observed failure: an agent confidently naming
+Built around the most common observed agent failure: an agent confidently naming
 a "smoking gun" it never actually verified. That is banned here.
 
 ## The rule
