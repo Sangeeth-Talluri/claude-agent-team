@@ -1,8 +1,8 @@
 # Build This in Claude: One Bot Per Project, Each With Its Own Memory
 ## A plan for a persistent bot team — Chief of Staff, routines, connectors, and bots that launch cloud agents for you
 
-**Source decoded from your Reel (Nov 18, 2026)**
-Second video — a Q&A, different from the talk in the first Reel you sent today. Poster: "Machine Learning & AI" (Nov 12, 2026).
+**Origin: an idea mined from public talks, rebuilt here in our own words.**
+A companion design note, different from Plan 1.
 
 Her line that sums up this one:
 
@@ -14,7 +14,7 @@ And the caption's claim: she gave her bots Gmail, Slack, and her credit card, an
 
 > "You no longer open Cursor. Your bot opens it for you."
 
-This plan builds *that* system in Claude. It is the companion to the plan from the first Reel (the PR factory: verification, Feature Map, Inner/Outer Loop). That plan was about trusting coding agents. This one is about **persistent bots that live between your coding sessions** — they watch, remember, triage, and start work before you sit down.
+This plan builds *that* system in Claude. It is the companion to Plan 1 (the PR factory: verification, Feature Map, Inner/Outer Loop). That plan was about trusting coding agents. This one is about **persistent bots that live between your coding sessions** — they watch, remember, triage, and start work before you sit down.
 
 ---
 
@@ -36,7 +36,7 @@ This plan builds *that* system in Claude. It is the companion to the plan from t
 
 ## 2. How this differs from the first plan — and how they fit together
 
-| | Plan 1 (first Reel) | This plan (second Reel) |
+| | Plan 1 | This plan |
 |---|---|---|
 | Core unit | A coding task → a PR | A persistent **bot** that owns a project |
 | Lives where | Inside one repo's workflow | On one always-on host, across all your projects |
@@ -304,4 +304,4 @@ approvals: { send_email: human, post_slack_external: human, pay: virtual-card-ca
 With those, I can scaffold the actual `bot-company/` folder: the Chief of Staff bot (prompt, memory, morning-brief routine), the `bot.yaml` template, and the launcher skeleton — your Phase 0–1, ready to run.
 
 ---
-*Plan prepared Nov 18, 2026. Source: a Q&A via the Facebook Reel you shared (read in full — transcript and caption, in Vietnamese; key quotes translated above). Companion to the Nov 18 plan from the first talk (`claude-agent-orchestrator-plan.md`). Claude-side mapping uses the Claude Agent SDK (TypeScript/Python) with per-bot sessions and MCP connectors, Claude Routines/scheduled tasks for time-based triggers, and Slack Events API for channel watching — checked against current Claude sources in the companion plan.*
+*Plan prepared Nov 18, 2026. Ideas mined from public material, rebuilt in our own words; platform facts checked against current vendor docs.*

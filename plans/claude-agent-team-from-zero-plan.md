@@ -7,7 +7,7 @@
 - **Plan 2** — `claude-persistent-bot-team-plan.md` — persistent bots: one bot per project, its own memory, a Chief of Staff bot, routines, connectors, a review queue.
 - **Plan 3 (this file)** — the team at full strength: how work flows through **loops and graphs** instead of a single chat, how **specs** come before code, how **skills stay good over time (evals)**, what a **PM agent** does, how each agent gets its **own sandbox**, and how a team earns the right to **auto-merge ~20 PRs overnight** — plus how non-engineers can ship code safely inside all of this.
 
-**Source decoded from your Reel (Nov 18, 2026)**
+**Origin: an idea mined from public talks, rebuilt here in our own words.**
 Third video — a longer tutorial / talk, posted Sep 11, 2026 by Phan Đông Giang. The caption (Vietnamese) makes the claim plainly:
 
 > "99% of the platform's users use only 1% of its true power. They run one agent, with no loop and no graph."
@@ -61,7 +61,7 @@ She works at an AI lab with effectively unlimited tokens, and she says so. Her a
 
 ## 2. What's new vs Plans 1–2
 
-| Topic | Plan 1 / Plan 2 position | What this Reel adds (Plan 3) |
+| Topic | Plan 1 / Plan 2 position | What Plan 3 adds |
 |---|---|---|
 | Work shape | One agent does a task; bots route tasks (Plans 1–2) | Work is a **graph**: nodes, branches, fan-out/fan-in, and loops that repeat until a check passes. A single agent with no loop and no graph is the 1% version. |
 | Where thinking happens | Plan first, then code (Plan 1 planner agent) | **Spec-first as a formal gate:** a written spec document is a deliverable, a human approves it, and no code starts before approval. |
@@ -79,7 +79,7 @@ Everything in Plans 1–2 still stands. Plan 3 assumes Plan 1's verification ski
 
 ## 3. The Claude mapping — new pieces only
 
-| New piece (this Reel) | Claude build |
+| New piece | Claude build |
 |---|---|
 | Loop + graph orchestration | **Deterministic workflow scripts on the Claude Agent SDK.** The graph is *code you write*, not a prompt you hope the model follows: a TypeScript/Python script that calls `query()` for each node, passes typed results between nodes, branches on checks, fans out to parallel workers, fans in to a synthesiser, and loops a node until its exit check passes or a max-iteration cap hits. The model decides *inside* a node; the script decides the *shape* of the work. |
 | Spec-first gate | **Specs as files:** `specs/<task-id>.md` in the repo (or in the queue), written by a spec agent, reviewed by a human in a pull request or an approval step in the workflow script. The implementer node's input is the *approved* spec file — the script will not start it without an `approved: true` marker and the approver's name. |
@@ -340,4 +340,4 @@ Done well, this is the highest-leverage outcome in the whole talk: the team's sh
 With those answers, the first buildable pieces are: the workflow-script skeleton for the bug graph, the spec template + spec agent, and `evals/` for the verification skill — Plan 3, Phases 1–3, ready to run on the pilot repo.
 
 ---
-*Plan 3, prepared Nov 18, 2026. Source: a tutorial via the Facebook Reel shared Nov 18 (posted Sep 11, 2026 by Phan Đông Giang; full transcript read and summarised — no transcript text reproduced). Companions: `claude-agent-orchestrator-plan.md` (Plan 1) and `claude-persistent-bot-team-plan.md` (Plan 2), same folder. Claude-side mapping: Claude Agent SDK workflow scripts for loops/graphs, Claude Code skills with per-skill `evals/`, git worktrees inside per-bot containers/VMs, GitHub required checks + a narrow merge-bot identity for the auto-merge gates.*
+*Plan 3, prepared Nov 18, 2026. Ideas mined from public material, rebuilt in our own words.*

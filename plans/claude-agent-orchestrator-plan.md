@@ -1,7 +1,7 @@
 # Build the Same Agent System in Claude
 ## A plan to implement the agent + orchestrator system — in Claude Code and the Claude Agent SDK
 
-**Source decoded from your Reel (Nov 18, 2026)**
+**Origin: an idea mined from public talks, rebuilt here in our own words.**
 The talk walks through a production agent system at an AI lab. In one month its operator merged ~2,000–2,500 production pull requests with AI agents.
 
 Her point was *not* "spawn more agents." It was:
@@ -356,4 +356,4 @@ for await (const msg of query({
 With those three answers I can scaffold the actual control plane for that repo: `CLAUDE.md`, the six agent files, the verify skill skeleton, the hooks, and the correction log — ready for your first supervised task.
 
 ---
-*Plan prepared Nov 18, 2026. Source: a talk via the Facebook Reel you shared (decoded and read in full, including the transcript and caption). Claude-side facts checked Nov 18, 2026 against current Claude Code / Agent SDK sources: Agent SDK in TypeScript and Python with isolated subagents and MCP support; Claude Code skills in `.claude/skills/`, subagents in `.claude/agents/`, hooks in `.claude/settings.json`; cloud scheduled tasks (formerly Routines) and the Claude Code GitHub Action for headless runs; Agent Teams experimental.*
+*Plan prepared Nov 18, 2026. Ideas mined from public material, rebuilt in our own words; platform facts checked against current vendor docs.*

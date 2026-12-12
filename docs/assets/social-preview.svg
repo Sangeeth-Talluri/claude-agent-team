@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1200 360">
+<rect width="1200" height="360" fill="#0f1020"/>
+<text x="600" y="52" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="bold" fill="#ffffff">Claude Agent Team</text>
+<text x="600" y="84" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#a5b4fc">idea → spec → plan → build → test → review → ship, with evidence at every gate</text>
+<g font-family="sans-serif" font-size="15" fill="#ffffff" text-anchor="middle">
+<rect x="40" y="150" width="120" height="56" rx="10" fill="#4338ca"/><text x="100" y="184">PM</text>
+<rect x="185" y="150" width="120" height="56" rx="10" fill="#4338ca"/><text x="245" y="184">Architect</text>
+<rect x="330" y="150" width="120" height="56" rx="10" fill="#5b21b6"/><text x="390" y="184">Builder</text>
+<rect x="475" y="150" width="120" height="56" rx="10" fill="#b45309"/><text x="535" y="184">Verifier</text>
+<rect x="620" y="150" width="120" height="56" rx="10" fill="#4338ca"/><text x="680" y="184">Reviewer</text>
+<rect x="765" y="150" width="120" height="56" rx="10" fill="#991b1b"/><text x="825" y="184">Security</text>
+<rect x="910" y="150" width="120" height="56" rx="10" fill="#4338ca"/><text x="970" y="184">Docs</text>
+<rect x="1055" y="150" width="110" height="56" rx="10" fill="#065f46"/><text x="1110" y="184">Release</text>
+</g>
+<g stroke="#818cf8" stroke-width="2"><path d="M160 178h25M305 178h25M450 178h25M595 178h25M740 178h25M885 178h25M1030 178h25"/></g>
+<text x="600" y="268" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#c7d2fe">verifier ≠ builder · no evidence bundle = no PR · bots draft, humans merge</text>
+<text x="600" y="310" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#94a3b8">github.com/Sangeeth-Talluri/claude-agent-team · MIT</text>
+</svg>
