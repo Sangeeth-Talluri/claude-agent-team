@@ -101,6 +101,7 @@ Checklists: [quality gates](team/checklists/quality-gates.md) ·
 Full guardrails: [`docs/GUARDRAILS.md`](docs/GUARDRAILS.md) ·
 Cost discipline: [`docs/COST-DISCIPLINE.md`](docs/COST-DISCIPLINE.md) ·
 Memory & handoffs: [`docs/MEMORY-AND-HANDOFFS.md`](docs/MEMORY-AND-HANDOFFS.md) ·
+Agent-file audit: [`docs/AGENT-FILE-AUDIT.md`](docs/AGENT-FILE-AUDIT.md) ·
 Evals: [`docs/EVALS.md`](docs/EVALS.md)
 
 ## How is this different?

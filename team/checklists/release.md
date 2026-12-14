@@ -7,3 +7,4 @@
 - [ ] Announcement/support drafts ready (human posts)
 - [ ] Watch window: error/latency/cost alerts, named owner
 - [ ] Post-launch note scheduled within 48h
+- [ ] Quarterly/major release: agent-file audit run (`docs/AGENT-FILE-AUDIT.md`); context files within budget, stale skills/memory archived

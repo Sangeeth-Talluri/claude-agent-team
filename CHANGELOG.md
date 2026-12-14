@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+- Agent-file audit: `docs/AGENT-FILE-AUDIT.md` periodic playbook/checklist
+  (keep/move/delete/archive, ~200-line context budget, lint/skill leakage,
+  skill/MCP/hook/memory review) plus dependency-free
+  `scripts/audit-agent-files.py` measuring line counts/token estimates and
+  flagging over-budget files and weak skill descriptions. Linked from
+  README and the release checklist. This repo passes its own audit: kit
+  `CLAUDE.md` files are 51 and 49 lines.
+
 ## Unreleased — productized (2026-12-12)
 - Daily ecosystem scan split into its own repo (agent-ecosystem-scan);
   pointer left in README.
